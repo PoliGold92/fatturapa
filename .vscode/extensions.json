@@ -1,0 +1,9 @@
+{
+  "recommendations": [
+    "esbenp.prettier-vscode",
+    "dbaeumer.vscode-eslint",
+    "vitest.explorer",
+    "editorconfig.editorconfig",
+    "sonarsource.sonarlint-vscode"
+  ]
+}

@@ -1,0 +1,16 @@
+node_modules/
+dist/
+coverage/
+reports/
+*.tgz
+*.log
+.DS_Store
+.env
+.env.*
+!.env.example
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+site/dist/
+test-fixtures/large*.json

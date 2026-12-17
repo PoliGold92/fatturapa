@@ -1,0 +1,9 @@
+# Trivy configuration. Every ignore needs a reason and a review date (see .trivyignore).
+scan:
+  skip-dirs:
+    - node_modules
+    - dist
+    - coverage
+severity:
+  - HIGH
+  - CRITICAL

@@ -1,0 +1,7 @@
+dist
+coverage
+reports
+pnpm-lock.yaml
+*.sbom.json
+site/dist
+test-fixtures/large*.json

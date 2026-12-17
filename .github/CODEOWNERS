@@ -1,0 +1,10 @@
+# Changes to these paths need a review from the maintainer.
+*                           @PoliGold92
+/.github/                   @PoliGold92
+/package.json               @PoliGold92
+/pnpm-lock.yaml             @PoliGold92
+/eslint.config.ts           @PoliGold92
+/vitest.config.ts           @PoliGold92
+/tsconfig*.json             @PoliGold92
+/sonar-project.properties   @PoliGold92
+/SECURITY.md                @PoliGold92
