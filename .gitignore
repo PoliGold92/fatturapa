@@ -14,3 +14,5 @@ reports/
 !.vscode/settings.json
 site/dist/
 test-fixtures/large*.json
+__pycache__/
+*.pyc
