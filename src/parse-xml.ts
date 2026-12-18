@@ -63,18 +63,21 @@ function localName(name: string): string {
 
 function decodeEntities(text: string): string {
   if (!text.includes('&')) return text;
-  return text.replace(/&(#x[0-9A-Fa-f]+|#[0-9]+|[A-Za-z][A-Za-z0-9]*);/g, (match, body: string) => {
-    if (body.startsWith('#')) {
-      const code = body.startsWith('#x')
-        ? parseInt(body.slice(2), 16)
-        : parseInt(body.slice(1), 10);
-      if (!isXmlChar(code)) throw new XmlSyntaxError(`invalid character reference ${match}`);
-      return String.fromCodePoint(code);
-    }
-    const replacement = PREDEFINED[body];
-    if (replacement === undefined) throw new XmlSyntaxError(`unknown entity ${match}`);
-    return replacement;
-  });
+  return text.replaceAll(
+    /&(#x[0-9A-Fa-f]+|#[0-9]+|[A-Za-z][A-Za-z0-9]*);/g,
+    (match, body: string) => {
+      if (body.startsWith('#')) {
+        const code = body.startsWith('#x')
+          ? Number.parseInt(body.slice(2), 16)
+          : Number.parseInt(body.slice(1), 10);
+        if (!isXmlChar(code)) throw new XmlSyntaxError(`invalid character reference ${match}`);
+        return String.fromCodePoint(code);
+      }
+      const replacement = PREDEFINED[body];
+      if (replacement === undefined) throw new XmlSyntaxError(`unknown entity ${match}`);
+      return replacement;
+    },
+  );
 }
 
 /** Reads the XML into a tree of elements. Throws {@link XmlSyntaxError} when it is not well formed. */
@@ -125,7 +128,7 @@ function readTree(source: string, maxDepth: number): XmlNode {
       const raw = skipPast(quote, `value of ${name}`);
       if (raw.includes('<')) fail(`the value of ${name} contains '<'`);
       if (name in attributes) fail(`attribute ${name} is repeated`);
-      attributes[name] = decodeEntities(raw.replace(/[\t\n\r]/g, ' '));
+      attributes[name] = decodeEntities(raw.replaceAll(/[\t\n\r]/g, ' '));
     }
   };
   const addText = (value: string): void => {
