@@ -54,7 +54,8 @@ jobs:
   sonar:
     name: SonarQube Cloud
     needs: verify
-    if: github.event_name == 'push' || github.event.pull_request.head.repo.fork == false
+    # Dependabot pull requests get no repository secrets, so the scan cannot authenticate.
+    if: (github.event_name == 'push' || github.event.pull_request.head.repo.fork == false) && github.actor != 'dependabot[bot]'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
