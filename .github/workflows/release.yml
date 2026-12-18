@@ -48,13 +48,6 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           NPM_CONFIG_PROVENANCE: 'true'
-      - name: Explain a failed publish
-        if: failure()
-        run: |
-          echo "npm: $(npm --version) at $(command -v npm)"
-          echo "pnpm: $(pnpm --version)"
-          if [ -n "$ACTIONS_ID_TOKEN_REQUEST_URL" ]; then echo "id-token request URL: set"; else echo "id-token request URL: unset"; fi
-          grep -hiE 'oidc|exchange|PUT|publish' ~/.npm/_logs/* 2>/dev/null | cut -c1-300 | head -40 || true
       - name: Generate SBOM (CycloneDX)
         if: steps.changesets.outputs.published == 'true'
         uses: aquasecurity/trivy-action@a9c7b0f06e461e9d4b4d1711f154ee024b8d7ab8 # v0.36.0
