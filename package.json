@@ -1,6 +1,6 @@
 {
   "name": "@poligold/fatturapa",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Generate and validate Italian FatturaPA e-invoices (XML) in TypeScript, offline. Typed model, totals calculation and SdI checks. Works in Angular, React, Vue and Node.js.",
   "keywords": [
     "fatturapa",
