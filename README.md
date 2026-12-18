@@ -58,6 +58,19 @@ if (result.valid) save(fileName('IT', '12345670017', '00001'), result.xml);
 else console.log(result.errors); // [{ code: '00421', path: '…', message: '…' }]
 ```
 
+Reading an existing invoice back:
+
+```ts
+import { parseXml, validateInvoice } from '@poligold/fatturapa';
+
+const read = parseXml(xmlText); // any namespace prefix; a DOCTYPE is refused
+if (read.ok)
+  console.log(
+    read.invoice.FatturaElettronicaBody[0]?.DatiGenerali,
+    validateInvoice(read.invoice).valid,
+  );
+```
+
 ## Why
 
 - **Find the problem before the SdI does.** A rejected invoice comes back hours later with a code. Here you get the same codes in milliseconds, with the path of the field.
@@ -67,7 +80,7 @@ else console.log(result.errors); // [{ code: '00421', path: '…', message: '…
 - **One small dependency**, [`@poligold/eu-identifiers`](https://github.com/PoliGold92/eu-identifiers), for the Partita IVA check digit.
 
 > [!IMPORTANT]
-> This version prepares and checks the file. It does **not** sign it and does **not** send it to the SdI (PEC, SDICoop or a provider do that), and it does not read existing invoices yet. Rules that need Agenzia delle Entrate databases, such as whether a tax code exists, can only be checked by the SdI.
+> This version prepares and checks the file. It does **not** sign it and does **not** send it to the SdI (PEC, SDICoop or a provider do that). Rules that need Agenzia delle Entrate databases, such as whether a tax code exists, can only be checked by the SdI.
 
 ## Install
 
@@ -164,6 +177,7 @@ export const useInvoiceCheck = (invoice: Ref<FatturaElettronica>) =>
 | `validateInvoice(invoice, options?)`                  | Schema first, then the SdI rules. Returns `{ valid, errors }`; each error has `code`, `path`, `message`.                                                          |
 | `generateXml(invoice, options?)`                      | Validates, and only for a correct invoice returns `{ valid: true, xml }`.                                                                                         |
 | `toXml(invoice, { indent, declaration })`             | Serialises without validating.                                                                                                                                    |
+| `parseXml(xml, { maxDepth })`                         | Reads an XML invoice into the typed object, with any namespace prefix. Does not validate: pass the result to `validateInvoice`. Refuses a DOCTYPE.                |
 | `fileName(idPaese, idCodice, progressivo)`            | The file name the SdI expects, such as `IT12345670017_00001.xml`.                                                                                                 |
 | `lineTotal`, `vatAmount`, `summarize`, `summaryTotal` | The calculations behind `completeInvoice`, for forms that show totals live.                                                                                       |
 | `isValidItalianVat`, `isValidCodiceFiscale`           | Check digits of the Italian tax identifiers.                                                                                                                      |
@@ -210,7 +224,7 @@ Where the specification is ambiguous we choose the lenient reading, so a valid i
 ## Roadmap
 
 - [x] `0.1`: generate and validate, schema 1.2.3 and 1.2.4
-- [ ] `0.2`: read an XML invoice back into the typed object
+- [x] `0.2`: read an XML invoice back into the typed object (`parseXml`)
 - [ ] `0.2`: make 1.2.4 the default after 11 January 2027
 - [ ] Simplified invoices (FSM10) and other document families
 
