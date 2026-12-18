@@ -19,6 +19,8 @@ export {
 export type { DraftBody, DraftInvoice, DraftLine } from './calc.js';
 export { isValidCodiceFiscale, isValidItalianVat } from './identifiers.js';
 export { FATTURAPA_NAMESPACE, toXml } from './xml.js';
+export { parseXml } from './parse-xml.js';
+export type { ParseResult, ParseXmlOptions } from './parse-xml.js';
 export type { ToXmlOptions } from './xml.js';
 export type { SchemaVersion } from './generated/schema.js';
 export type * from './generated/types.js';
