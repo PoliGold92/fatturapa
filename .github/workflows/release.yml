@@ -14,6 +14,8 @@ concurrency:
 jobs:
   release:
     name: Version PR or publish
+    # Off until the first release is prepared: set the repository variable RELEASE_ENABLED=true.
+    if: vars.RELEASE_ENABLED == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     # Publishing uses npm Trusted Publishing (OIDC): no NPM_TOKEN secret exists.
@@ -39,10 +41,10 @@ jobs:
       - id: changesets
         uses: changesets/action@e50f8bd80b69c52262e90644bd18cb39b6e23a8e # v2.2.0
         with:
-          version: pnpm changeset version
-          publish: pnpm changeset publish
-          commit: 'chore: version packages'
-          title: 'chore: version packages'
+          version-script: pnpm changeset version
+          publish-script: pnpm changeset publish
+          commit-message: 'chore: version packages'
+          pr-title: 'chore: version packages'
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           NPM_CONFIG_PROVENANCE: 'true'
@@ -71,7 +73,7 @@ jobs:
         if: steps.changesets.outputs.published == 'true'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          TAG: ${{ fromJSON(steps.changesets.outputs.publishedPackages)[0].name }}@${{ fromJSON(steps.changesets.outputs.publishedPackages)[0].version }}
+          TAG: ${{ fromJSON(steps.changesets.outputs.published-packages)[0].name }}@${{ fromJSON(steps.changesets.outputs.published-packages)[0].version }}
         run: |
           mv sbom.cdx.json "sbom-${TAG//\//_}.cdx.json"
           gh release create "v${TAG##*@}" --generate-notes "sbom-${TAG//\//_}.cdx.json" release.tgz || gh release upload "v${TAG##*@}" "sbom-${TAG//\//_}.cdx.json" release.tgz --clobber
