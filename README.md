@@ -7,7 +7,7 @@
   <a href="https://www.npmjs.com/package/@poligold/fatturapa"><img alt="downloads" src="https://img.shields.io/npm/dm/@poligold/fatturapa?color=22d3b6" /></a>
   <a href="https://github.com/PoliGold92/fatturapa/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/PoliGold92/fatturapa/actions/workflows/ci.yml/badge.svg" /></a>
   <a href="https://sonarcloud.io/project/overview?id=PoliGold92_fatturapa"><img alt="Quality gate" src="https://sonarcloud.io/api/project_badges/measure?project=PoliGold92_fatturapa&metric=alert_status" /></a>
-  <a href="https://securityscorecards.dev/viewer/?uri=github.com/PoliGold92/fatturapa"><img alt="OpenSSF Scorecard" src="https://api.securityscorecards.dev/projects/github.com/PoliGold92/fatturapa/badge" /></a>
+  <a href="https://securityscorecards.dev/viewer/?uri=github.com/PoliGold92/fatturapa"><img alt="OpenSSF Scorecard" src="https://api.scorecard.dev/projects/github.com/PoliGold92/fatturapa/badge" /></a>
   <img alt="types included" src="https://img.shields.io/badge/types-included-3178c6" />
   <a href="./LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-blue" /></a>
 </p>
