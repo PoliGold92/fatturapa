@@ -3,10 +3,10 @@ import { COMPLEX_TYPES, ROOT_ELEMENT, ROOT_TYPE } from './generated/schema.js';
 import { toLexical } from './lexical.js';
 
 /** The XML namespace of the FatturaPA schema. */
-export const FATTURAPA_NAMESPACE = 'http://ivaservizi.agenziaentrate.gov.it/docs/xsd/fatture/v1.2';
+export const FATTURAPA_NAMESPACE = 'http://ivaservizi.agenziaentrate.gov.it/docs/xsd/fatture/v1.2'; // NOSONAR the namespace is an identifier fixed by the standard
 
 const SCHEMA_LOCATION =
-  'http://www.fatturapa.gov.it/export/fatturazione/sdi/fatturapa/v1.2/Schema_del_file_xml_FatturaPA_versione_1.2.xsd';
+  'http://www.fatturapa.gov.it/export/fatturazione/sdi/fatturapa/v1.2/Schema_del_file_xml_FatturaPA_versione_1.2.xsd'; // NOSONAR the location hint is part of the standard
 
 export interface ToXmlOptions {
   /** Spaces per indentation level. Use `0` for a single line. Default: `2`. */

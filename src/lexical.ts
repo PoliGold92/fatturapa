@@ -17,6 +17,18 @@ export function simpleDef(type: string): SimpleDef | undefined {
 }
 
 /**
+ * Removes the zeros at the end of a plain decimal, and the point if nothing is left after
+ * it. Text in exponent form is returned as is, because its zeros are part of the exponent.
+ */
+function stripTrailingZeros(text: string): string {
+  if (!text.includes('.') || /e/i.test(text)) return text;
+  let end = text.length;
+  while (end > 0 && text.charAt(end - 1) === '0') end -= 1;
+  if (text.charAt(end - 1) === '.') end -= 1;
+  return text.slice(0, end);
+}
+
+/**
  * Turns a JavaScript value into the text that will appear in the XML, or `undefined` when
  * the value cannot be a scalar. A number gets the decimals the schema requires, so `10`
  * becomes `10.00` for an amount and `22` becomes `22.00` for a rate. A string is kept as is.
@@ -27,7 +39,7 @@ export function toLexical(type: string, value: unknown): string | undefined {
   else if (typeof value === 'number') {
     if (!Number.isFinite(value)) return undefined;
     text = Number.isInteger(value) ? value.toFixed(0) : String(value);
-    if (/e/i.test(text)) text = value.toFixed(12).replace(/0+$/, '');
+    if (/e/i.test(text)) text = stripTrailingZeros(value.toFixed(12));
   } else return undefined;
 
   const def = simpleDef(type);
