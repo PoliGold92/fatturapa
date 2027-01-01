@@ -119,6 +119,6 @@
     "vitest": "^5.1.2"
   },
   "dependencies": {
-    "@poligold/eu-identifiers": "0.1.0"
+    "@poligold/eu-identifiers": "0.1.1"
   }
 }
